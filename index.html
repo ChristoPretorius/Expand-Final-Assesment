@@ -488,6 +488,15 @@ async function sendEmails(d,oPct,pResults,priorityGaps,profile,ans,scored){
     '<tr><td style="padding:0 32px 24px"><table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e0e7f0;border-radius:8px;overflow:hidden">'+pillars+'</table></td></tr>'+
     '<tr><td style="padding:0 32px 8px"><p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#132540;font-weight:700;margin:0">Your Priority Development Areas</p></td></tr>'+
     '<tr><td style="padding:0 32px 24px"><table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e0e7f0;border-radius:8px;overflow:hidden">'+gapsDetail+'</table></td></tr>'+
+    // Q13 callout for participant
+    '<tr><td style="padding:0 32px 20px">'+
+    '<table width="100%" cellpadding="0" cellspacing="0" style="border-radius:12px;overflow:hidden;border:2px solid #d1ad0e">'+
+    '<tr><td style="background:#132540;padding:14px 20px">'+
+    '<p style="color:#d1ad0e;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:0 0 4px">Your Discovery Call Question</p>'+
+    '<p style="color:#ffffff;font-size:15px;font-weight:700;margin:0 0 6px">In your Discovery Call, make sure to ask Christo:</p>'+
+    '<p style="color:#d1ad0e;font-size:16px;font-weight:700;font-style:italic;margin:0 0 10px">\"How can Coaching and Mentoring assist me with ' + d.qs[12].pillar + '?\"</p>'+
+    '<p style="color:rgba(255,255,255,.7);font-size:13px;line-height:1.6;margin:0">Your answer to this question was: <strong style="color:#d1ad0e">' + (ans[12]!==null?d.qs[12].opts[ans[12]]:'Not answered') + '</strong></p>'+
+    '</td></tr></table></td></tr>'+
     '<tr><td style="padding:0 32px 32px">'+
     '<table width="100%" cellpadding="0" cellspacing="0" style="background:#132540;border-radius:12px">'+
     '<tr><td style="padding:28px;text-align:center">'+
@@ -510,6 +519,8 @@ async function sendEmails(d,oPct,pResults,priorityGaps,profile,ans,scored){
     return'<tr><td style="padding:10px 14px;border-bottom:1px solid #e0e7f0;vertical-align:top;width:50%"><span style="font-size:11px;font-weight:700;color:#4a6080">Q'+(i+1)+' — '+q.pillar.toUpperCase()+'</span><br><span style="font-size:13px;color:#132540;line-height:1.6">'+q.txt+'</span></td><td style="padding:10px 14px;border-bottom:1px solid #e0e7f0;vertical-align:top;background:'+(isGap?'#fef8e7':'#f0f9f3')+'"><span style="font-size:12px;font-weight:700;color:'+(isGap?'#c0820a':'#27ae60')+'">'+aLetter+'. '+aText+'</span></td></tr>';
   }).join('');
 
+  const _coachingIdx={life:3,brand:11,church:11}[cur];
+  const coachingAnsweredD=ans[_coachingIdx]===3;
   const coachingMsg=coachingAnsweredD?'<tr><td colspan="2" style="padding:16px 20px;background:linear-gradient(135deg,#132540,#1e3a6e);border-bottom:1px solid #d1ad0e"><p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d1ad0e;font-weight:700;margin:0 0 6px">HIGH INTENT SIGNAL</p><p style="font-size:14px;font-weight:700;color:#ffffff;margin:0 0 4px">This person is actively seeking development.</p><p style="font-size:13px;color:rgba(255,255,255,.75);margin:0">They answered YES to coaching readiness. Priority follow-up recommended.</p></td></tr>':'';
 
   const priorityGapRows=priorityGaps.map((g,i)=>'<tr><td colspan="2" style="padding:0"><table width="100%" cellpadding="0" cellspacing="0"><tr><td style="padding:10px 16px;background:#f0f4f8;border-bottom:1px solid #e0e7f0"><span style="background:#132540;color:#d1ad0e;font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px">PRIORITY '+(i+1)+'</span> <strong style="font-size:13px;color:#132540;margin-left:8px">'+g.q.gap.name+'</strong></td></tr><tr><td style="padding:10px 16px;font-size:13px;color:#132540;font-weight:500;line-height:1.6;border-bottom:1px solid #e0e7f0;background:#fff">'+g.q.gap.insight+'</td></tr><tr><td style="padding:8px 16px;font-size:12px;color:#4a6080;font-style:italic;border-bottom:1px solid #e0e7f0;background:#fafafa">"'+g.q.gap.hook+'"</td></tr><tr><td style="padding:10px 16px;font-size:12px;color:#4a6080;line-height:1.65;border-bottom:2px solid #e0e7f0;background:#fff"><strong style="color:#132540">What we will work on together:</strong> '+g.q.gap.program+'</td></tr></table></td></tr>').join('');
@@ -534,6 +545,17 @@ async function sendEmails(d,oPct,pResults,priorityGaps,profile,ans,scored){
     '</table></td></tr></table></td></tr>'+
 
     // Score grid — mirrors exactly what they see
+    // Q13 flag for Christo
+    '<tr><td style="padding:0 28px 16px">'+
+    '<table width="100%" cellpadding="0" cellspacing="0" style="border-radius:10px;overflow:hidden;border:2px solid #d1ad0e">'+
+    '<tr><td style="background:#d1ad0e;padding:10px 16px">'+
+    '<p style="color:#132540;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:0">Q13 Flag — ' + d.qs[12].pillar + '</p>'+
+    '</td></tr>'+
+    '<tr><td style="padding:14px 16px;background:#fff">'+
+    '<p style="font-size:12px;color:#4a6080;margin:0 0 6px">' + d.qs[12].txt + '</p>'+
+    '<p style="font-size:14px;font-weight:700;color:#132540;margin:0;padding:10px 14px;background:'+(ans[12]!==null&&d.qs[12].w[ans[12]]>=3?'#fef8e7':'#f0f9f3')+';border-radius:6px;border-left:3px solid '+(ans[12]!==null&&d.qs[12].w[ans[12]]>=3?'#d1ad0e':'#27ae60')+'">'+
+    (ans[12]!==null?(['A','B','C','D'][ans[12]]+'. '+d.qs[12].opts[ans[12]]):'Not answered')+
+    '</p></td></tr></table></td></tr>'+
     '<tr><td style="padding:16px 28px 8px;background:#132540">'+
     '<p style="color:#d1ad0e;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin:0 0 12px">RESULTS — EXACTLY AS THEY SAW IT</p>'+
     '<table width="100%" cellpadding="0" cellspacing="0"><tr>'+
